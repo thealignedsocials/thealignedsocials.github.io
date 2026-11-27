@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Aligned Socials | Social media for Pilates and wellness studios</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Aligned Socials | Social media for Pilates and wellness studios">
+<meta property="og:description" content="Social media management for Pilates studios, wellness studios and small businesses in the UK: polished content, consistent posting and community management.">
+<!-- Browser tab icon -->
+<link rel="icon" type="image/jpeg" href="logo-portrait.jpeg">
+<meta name="description" content="Social media management for Pilates studios, wellness studios and small businesses in the UK: polished content, consistent posting and community management.">
+
+<!-- Fonts: swap these for your own. Pick any pair at fonts.google.com and update --font-display / --font-body below. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   MAKE IT YOURS: change the values in this block first.
+   Everything on the page reads from these variables.
+   ========================================================= */
+:root {
+  /* Colours */
+  --paper:   #FFFFFF;  /* page background (white) */
+  --card:    #F6F8F3;  /* package cards (very pale sage, so they stand out on white) */
+  --ink:     #2B3126;  /* main text (deep olive-charcoal) */
+  --muted:   #66705F;  /* secondary text */
+  --sage:    #7F8E6E;  /* your logo sage: use for large text and decoration */
+  --accent:  #5E6D51;  /* buttons and links (a deeper shade of your sage so white text stays readable) */
+  --tile-a:  #DCE2D2;  /* post tile colour 1 (light sage) */
+  --tile-b:  #BFC9B1;  /* post tile colour 2 (mid sage) */
+  --tile-c:  #E6E8DC;  /* post tile colour 3 (pale sage) */
+  --line:    #DDE1D8;  /* guide lines and borders (soft sage-grey) */
+
+  /* Fonts: Cormorant Garamond echoes the serif in your logo */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body:    "Jost", system-ui, sans-serif;
+
+  /* Shape: 0 = sharp corners, 24px = very round */
+  --radius: 14px;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.08; margin: 0; letter-spacing: -0.005em; }
+p { margin: 0; max-width: 62ch; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+/* ---------- Header ---------- */
+header.top {
+  position: sticky; top: 0; z-index: 100; padding: 14px 0;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; flex-direction: column; text-decoration: none; color: var(--sage); line-height: 1.1; }
+.brand .b1 { font-family: var(--font-display); font-weight: 500; font-size: 1.35rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.brand .b2 { font-weight: 300; font-size: 0.72rem; letter-spacing: 0.42em; text-transform: uppercase; margin-top: 2px; }
+nav { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+nav a { text-decoration: none; font-weight: 600; font-size: 0.98rem; }
+nav a:hover { color: var(--accent); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block; text-decoration: none; cursor: pointer; border: 2px solid var(--accent);
+  background: var(--accent); color: #fff; font: inherit; font-weight: 600;
+  padding: 12px 22px; border-radius: 999px; transition: background .15s, color .15s;
+}
+.btn:hover { background: transparent; color: var(--accent); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: var(--paper); }
+
+/* ---------- Hero ---------- */
+.hero { padding: 56px 0 88px; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.hero h1 { font-size: clamp(3.2rem, 7vw, 5.6rem); font-weight: 500; color: var(--sage); }
+.hero h1 .aligned-word { display: block; }
+.hero p.lead { margin-top: 22px; font-size: 1.2rem; font-weight: 300; color: var(--muted); }
+.hero .actions { margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* The grid of "posts" that snaps into line on load */
+.board { position: relative; padding: 18px; }
+.board::before, .board::after { content: ""; position: absolute; pointer-events: none; }
+.board::before { inset: 0 auto 0 50%; border-left: 1px dashed var(--line); }
+.board::after  { inset: 50% 0 auto 0; border-top: 1px dashed var(--line); }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; position: relative; z-index: 1; }
+.tile {
+  aspect-ratio: 1; border-radius: var(--radius); padding: 12px;
+  display: flex; align-items: flex-end; font-weight: 600; font-size: 0.9rem;
+  transform: translate(var(--x), var(--y)) rotate(var(--r));
+  transition: transform .9s cubic-bezier(.2, .9, .25, 1.15);
+}
+.tile.a { background: var(--tile-a); }
+.tile.b { background: var(--tile-b); }
+.tile.c { background: var(--tile-c); }
+.tile.hero-tile { background: var(--accent); color: #fff; }
+.tile.has-img { padding: 0; overflow: hidden; }
+.tile.has-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tile.has-img > span { display: none; }
+.board.aligned .tile { transform: none; }
+.board-note { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- Sections ---------- */
+section.block { padding: 88px 0; border-top: 1px solid var(--line); }
+section.block h2 { font-size: clamp(2.4rem, 4.5vw, 3.4rem); font-weight: 500; color: var(--sage); }
+section.block > .wrap > p.intro { margin-top: 14px; color: var(--muted); font-size: 1.1rem; }
+
+/* Services: a plain ruled list, not cards */
+.services { margin: 44px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.services li { display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.services h3 { font-size: 1.7rem; font-weight: 500; }
+.services p { color: var(--muted); }
+
+/* About */
+.about-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: center; }
+.about-grid.no-photo { grid-template-columns: 1fr; }
+.about-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--tile-a); }
+.about-copy p { margin-top: 18px; color: var(--muted); font-size: 1.1rem; }
+.about-copy h2 + p { margin-top: 20px; }
+.about-copy .btn { margin-top: 28px; }
+.about-copy .signoff { font-family: var(--font-display); font-size: 1.6rem; color: var(--sage); margin-top: 22px; }
+
+/* Process: a real sequence, so numbered */
+.steps { margin: 44px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps li::before {
+  content: counter(step); display: grid; place-items: center; width: 40px; height: 40px;
+  border-radius: 50%; background: var(--accent); color: #fff; font-weight: 500; margin-bottom: 16px;
+}
+.steps h3 { font-size: 1.5rem; font-weight: 500; margin-bottom: 8px; }
+.steps p { color: var(--muted); font-size: 1rem; }
+
+/* Packages */
+.packages { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.pkg { border: 1.5px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 14px; background: var(--card); }
+.pkg { position: relative; }
+.pkg.featured { border-color: var(--accent); border-width: 2px; }
+.pkg .badge {
+  position: absolute; top: -14px; left: 26px; background: var(--accent); color: #fff;
+  font-size: 0.88rem; font-weight: 500; padding: 4px 14px; border-radius: 999px;
+}
+.pkg h3 { font-size: 1.8rem; font-weight: 500; }
+.pkg ul { margin: 0; padding-left: 1.1em; color: var(--muted); }
+.pkg li { margin-bottom: 6px; }
+.pkg .btn { margin-top: auto; text-align: center; }
+.pkg .price { margin-top: auto; padding-top: 10px; font-family: var(--font-display); font-size: 1.35rem; color: var(--accent); }
+.pkg .price + .btn { margin-top: 0; }
+
+.custom-note { margin-top: 28px; color: var(--muted); font-size: 1.1rem; max-width: none; }
+.free-check {
+  margin-top: 40px; padding: 32px 36px; border-radius: var(--radius); background: var(--tile-c);
+  display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap;
+}
+.free-check h3 { font-size: 1.9rem; font-weight: 500; color: var(--ink); }
+.free-check p { margin-top: 8px; color: var(--muted); max-width: 56ch; }
+
+/* FAQ: native expand/collapse, no script needed */
+.faq { margin-top: 36px; border-top: 1px solid var(--line); max-width: 820px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary {
+  list-style: none; cursor: pointer; padding: 20px 40px 20px 0; position: relative;
+  font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; line-height: 1.25;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  font-family: var(--font-body); font-weight: 300; font-size: 1.8rem; color: var(--accent);
+}
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { color: var(--muted); padding: 0 40px 22px 0; }
+.faq summary:hover { color: var(--accent); }
+
+/* Contact */
+.contact .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: start; }
+.contact .links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 28px; }
+.contact .links a.plain { font-weight: 600; text-underline-offset: 3px; }
+
+/* Contact form */
+.contact-form { display: grid; gap: 18px; }
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 500; font-size: 0.98rem; }
+.field input, .field textarea, .field select {
+  width: 100%; font: inherit; color: var(--ink); background: #fff;
+  border: 1.5px solid var(--line); border-radius: var(--radius); padding: 12px 14px;
+}
+.field textarea { resize: vertical; min-height: 120px; }
+.field select { min-height: 54px; cursor: pointer; }
+.field input:focus, .field textarea:focus, .field select:focus { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.contact-form .btn { justify-self: start; }
+.contact-form .btn[disabled] { opacity: .6; cursor: default; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-status { min-height: 1.4em; font-weight: 500; }
+.form-status.ok { color: var(--accent); }
+.form-status.err { color: #9A3B3B; }
+
+.form-note { font-size: 0.95rem; color: var(--muted); max-width: none; }
+.form-note a, .foot-right a { text-underline-offset: 3px; }
+.foot-right { display: flex; gap: 8px 24px; flex-wrap: wrap; }
+
+/* Privacy note: quieter than the other sections */
+.privacy h2 { font-size: clamp(1.8rem, 3vw, 2.2rem); }
+.privacy .wrap > p, .privacy h3 + p { margin-top: 8px; color: var(--muted); font-size: 1rem; }
+.privacy h3 { font-family: var(--font-body); font-size: 1.02rem; font-weight: 600; margin-top: 22px; letter-spacing: 0; }
+.privacy .wrap > p:first-of-type { margin-top: 14px; }
+
+/* Logo band: the logo is a transparent PNG, so it sits directly on the page colour */
+.logo-band { padding: 72px 0 56px; border-top: 1px solid var(--line); text-align: center; }
+.logo-band img { width: min(300px, 70%); height: auto; }
+footer { padding: 36px 0 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 860px) {
+  .hero .wrap, .contact .wrap, .about-grid { grid-template-columns: 1fr; }
+  .about-photo { max-width: 360px; }
+  .steps, .packages { grid-template-columns: 1fr 1fr; }
+  .services li { grid-template-columns: 1fr; gap: 8px; }
+}
+@media (max-width: 560px) {
+  /* Keep the pinned header slim on phones: name on the left, Get in touch on the right */
+  header.top { padding: 10px 0; }
+  header.top .wrap { flex-wrap: nowrap; }
+  nav a:not(.btn) { display: none; }
+  .brand .b1 { font-size: 1.1rem; }
+  .btn { padding: 10px 18px; }
+  .steps, .packages { grid-template-columns: 1fr; }
+  section.block { padding: 64px 0; }
+}
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tile { transition: none; transform: none; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="The Aligned Socials, home">
+      <!-- Text wordmark styled to match your logo (stays crisp at small sizes). Your full logo image is in the footer band. -->
+      <span class="b1">The Aligned</span>
+      <span class="b2">Socials</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#process">How it works</a>
+      <a href="#packages">Packages</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Your Socials. <span class="aligned-word">Aligned.</span></h1>
+        <p class="lead">Thoughtful social media management for Pilates and wellness studios, and small businesses, that want to look polished, post consistently and stay connected to their community, without doing it all themselves.</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Book a free discovery call</a>
+          <a class="btn ghost" href="#packages">See packages</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="board" id="board" aria-label="Illustration: scattered social posts snapping into an aligned grid">
+          <div class="tiles">
+            <div class="tile a" style="--x:-26px;--y:18px;--r:-7deg">Reel</div>
+            <div class="tile b" style="--x:20px;--y:-22px;--r:6deg">Carousel</div>
+            <div class="tile c" style="--x:30px;--y:26px;--r:-5deg">Story</div>
+            <div class="tile c has-img" style="--x:-18px;--y:-14px;--r:8deg"><img src="quote-post.jpg" alt="Post reading: Reminder. Consistency isn't your problem. Strategy is." onerror="this.parentNode.classList.remove('has-img');this.remove()"><span>Quote</span></div>
+            <div class="tile hero-tile" style="--x:14px;--y:10px;--r:-4deg">Your brand</div>
+            <div class="tile a" style="--x:-30px;--y:-20px;--r:5deg">New class</div>
+            <div class="tile b" style="--x:22px;--y:24px;--r:-8deg">Behind the scenes</div>
+            <div class="tile a" style="--x:-12px;--y:30px;--r:6deg">Review</div>
+            <div class="tile c" style="--x:26px;--y:-18px;--r:-6deg">Tip</div>
+          </div>
+        </div>
+        <div class="board-note">
+          <span>One look. One voice. One plan.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="block" id="services">
+    <div class="wrap">
+      <h2>What I Take Off Your Plate</h2>
+      <p class="intro">You run the business. I run the accounts, from the first idea to the last reply.</p>
+      <!-- Edit, remove or add <li> items to match what you really offer -->
+      <ul class="services">
+        <li><h3>Account set-up and makeovers</h3><p>A fresh start for your profiles: a full set-up if you're new, or a makeover so your accounts look cohesive and on brand.</p></li>
+        <li><h3>Content planning</h3><p>A monthly calendar built around your classes, offers and seasons, and what your clients actually want to see.</p></li>
+        <li><h3>Reels, posts and copywriting</h3><p>Reels and feed posts with captions written in your voice, plus graphics or templates where your brand needs them.</p></li>
+        <li><h3>Content days</h3><p>Planned content days to capture photos and video of your studio or business, so there's always fresh material to post.</p></li>
+        <li><h3>Posting and scheduling</h3><p>Posts go out at the right times on Instagram and TikTok, plus Facebook or LinkedIn when that's where your audience is, without you logging in.</p></li>
+        <li><h3>Community management</h3><p>Comments and messages answered in your voice, so clients feel welcomed and enquiries don't go cold.</p></li>
+        <li><h3>Ad management</h3><p>Paid ads set up and managed to reach more of the right people. Ad spend is separate.</p></li>
+        <li><h3>Monthly reporting</h3><p>A short, plain-English summary of what worked, what didn't, and what we'll do next month.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <!-- Edit this text so it's really you: where you started, who you love working with, what makes you different.
+       Optional photo: upload a square-ish photo named about-photo.jpg next to this file. It appears automatically. -->
+  <section class="block" id="about">
+    <div class="wrap about-grid">
+      <div class="about-photo">
+        <img src="about-photo.jpg" alt="Ellie, founder of The Aligned Socials" onerror="this.parentNode.style.display='none'; this.closest('.about-grid').classList.add('no-photo')">
+      </div>
+      <div class="about-copy">
+        <h2>Hi, I’m Ellie, Your Social Media Manager</h2>
+        <p>I’m the founder of The Aligned Socials, where I help Pilates and wellness studios and small businesses build a strong, authentic presence online.</p>
+        <p>I know that running a studio involves wearing a hundred different hats, and social media can often feel like one more thing on the never-ending to-do list. That’s where I come in…</p>
+        <p>Through strategic content, community management, and thoughtful storytelling, I help wellness brands connect with their audience, attract their ideal clients, and show up consistently online.</p>
+        <p>I’m passionate about creating content that feels aligned, intentional, and true to your brand.</p>
+        <p class="signoff">Ellie 🤍</p>
+        <a class="btn" href="#contact">Say hello</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="block" id="process">
+    <div class="wrap">
+      <h2>How It Works</h2>
+      <ol class="steps">
+        <li><h3>Discovery call</h3><p>We talk about your business, your clients and what you want from social media.</p></li>
+        <li><h3>Audit and plan</h3><p>I review your accounts and send a clear plan for the first month.</p></li>
+        <li><h3>I run it</h3><p>I create, schedule and post. You approve the calendar before anything goes live.</p></li>
+        <li><h3>Review</h3><p>Each month we look at the numbers and adjust.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="block" id="packages">
+    <div class="wrap">
+      <h2>Packages</h2>
+      <p class="intro">Every business is different, so pricing depends on how many platforms and how much content you need.</p>
+      <!-- Package names and contents are final. Prices are not shown; add a price line to each card if you decide to. -->
+      <div class="packages">
+        <article class="pkg">
+          <h3>The Content Boost</h3>
+          <p>Consistent weekly content, written, scheduled and engaged with for you.</p>
+          <ul>
+            <li>Account set-up or social media makeover</li>
+            <li>1 Reel per week</li>
+            <li>2 feed posts per week</li>
+            <li>Copywriting for content</li>
+            <li>Content scheduling</li>
+            <li>Weekly community engagement</li>
+            <li>Monthly performance and analytics report</li>
+          </ul>
+          <p class="price">Get in touch for a quote</p>
+          <a class="btn ghost" href="#contact">Enquire now</a>
+        </article>
+        <article class="pkg featured">
+          <span class="badge">Recommended</span>
+          <h3>The Social Takeover</h3>
+          <p>Your accounts managed for you, with a monthly calendar and regular check-ins.</p>
+          <ul>
+            <li>Account set-up or social media makeover</li>
+            <li>Management of up to 2 social media accounts</li>
+            <li>3 to 4 posts per week</li>
+            <li>Content creation and copywriting</li>
+            <li>Monthly content calendar</li>
+            <li>Content scheduling and posting</li>
+            <li>Community engagement</li>
+            <li>Quarterly content days</li>
+            <li>Monthly performance and analytics report</li>
+            <li>Monthly check-in call</li>
+          </ul>
+          <p class="price">Get in touch for a quote</p>
+          <a class="btn" href="#contact">Enquire now</a>
+        </article>
+        <article class="pkg">
+          <h3>The Aligned Growth</h3>
+          <p>The most complete support: up to 3 accounts, monthly strategy and ad management.</p>
+          <ul>
+            <li>Account set-up or social media makeover</li>
+            <li>Management of up to 3 social media accounts</li>
+            <li>5 to 6 posts per week</li>
+            <li>Content creation and copywriting</li>
+            <li>Monthly content calendar</li>
+            <li>Content scheduling</li>
+            <li>Community engagement and DM management</li>
+            <li>Monthly content day</li>
+            <li>Monthly strategy call</li>
+            <li>Monthly performance and analytics report</li>
+            <li>Ad management (ad spend separate)</li>
+          </ul>
+          <p class="price">Get in touch for a quote</p>
+          <a class="btn ghost" href="#contact">Enquire now</a>
+        </article>
+      </div>
+
+      <p class="custom-note">Need something different? I can also create a custom package to suit your studio or business.</p>
+
+      <!-- Free first step: the same free discovery call as the button at the top of the page. -->
+      <div class="free-check">
+        <div>
+          <h3>Not sure where to start?</h3>
+          <p>Book a free discovery call. We'll look at your accounts together and talk through what could work for you.</p>
+        </div>
+        <a class="btn" href="#contact">Book a free discovery call</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <!-- Check each answer matches how you really work, and edit freely. Add more questions by copying a <details> block. -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <h2>Questions You Might Have</h2>
+      <div class="faq">
+        <details>
+          <summary>Do I need to be on every platform?</summary>
+          <p>No. We start with the platforms where your clients actually spend time, and you can add more when you're ready. Many studios start with just one.</p>
+        </details>
+        <details>
+          <summary>Will I get to approve posts before they go live?</summary>
+          <p>Yes. You see the content calendar first, so nothing is posted without your say-so.</p>
+        </details>
+        <details>
+          <summary>Will the content sound like me?</summary>
+          <p>That's the aim. We talk through your brand, your tone and the way you speak to clients, so your posts and replies feel like you rather than a template.</p>
+        </details>
+        <details>
+          <summary>Do I need to send photos and videos?</summary>
+          <p>Real moments from your studio or business make content feel authentic. We'll agree what you're happy to share on the discovery call, and plan around it.</p>
+        </details>
+        <details>
+          <summary>How much does it cost?</summary>
+          <p>It depends on how many platforms you're on and how much content you need. I can also create a custom package if none of the packages above are quite right. Get in touch and I'll send you a quote.</p>
+        </details>
+        <details>
+          <summary>Do you only work with Pilates and wellness studios?</summary>
+          <p>Studios are my focus, but I also work with small businesses. If you're not sure whether we're a fit, send me a message.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="block contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Let's Get Your Socials Aligned</h2>
+        <p class="intro" style="margin-top:14px;color:var(--muted)">Send me a message with your studio or business name and the platforms you use, and I'll reply to arrange a free discovery call.</p>
+      </div>
+      <div class="contact-side">
+        <!-- Connected to Formspree. To use a different form, replace the ID at the end of the action link below. -->
+        <form class="contact-form" id="contact-form" action="https://formspree.io/f/mqpqozob" method="POST">
+          <input type="hidden" name="_subject" value="New enquiry from The Aligned Socials website">
+          <p class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email address</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="f-business">Studio or business name</label>
+            <input id="f-business" name="business" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="f-platforms">Which platforms do you use?</label>
+            <input id="f-platforms" name="platforms" type="text" placeholder="e.g. Instagram, TikTok">
+          </div>
+          <div class="field">
+            <label for="f-enquiry">I'm enquiring about</label>
+            <select id="f-enquiry" name="enquiry">
+              <option value="">Please choose</option>
+              <option value="A free discovery call">A free discovery call</option>
+              <option value="The Content Boost">The Content Boost</option>
+              <option value="The Social Takeover">The Social Takeover</option>
+              <option value="The Aligned Growth">The Aligned Growth</option>
+              <option value="A custom package">A custom package</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-message">What would you like help with?</label>
+            <textarea id="f-message" name="message" rows="5" required></textarea>
+          </div>
+
+          <p class="form-note">By sending this message you agree to me using your details to reply to you. See the <a href="#privacy">privacy note</a>.</p>
+
+          <button class="btn" type="submit" id="f-submit">Send message</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="links">
+          <a class="plain" href="https://instagram.com/thealignedsocials" rel="noopener">Instagram: @thealignedsocials</a>        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY NOTE: check this matches how you really handle enquiries, and edit anything that doesn't. -->
+  <section class="block privacy" id="privacy">
+    <div class="wrap">
+      <h2>Privacy Note</h2>
+      <p>The Aligned Socials is run by Ellie and based in the UK. This note explains what happens to your details when you get in touch.</p>
+      <h3>What I collect</h3>
+      <p>If you use the contact form, I receive your name, email address, studio or business name, the platforms you use, what you're enquiring about and your message.</p>
+      <h3>Why I use it</h3>
+      <p>Only to reply to your enquiry and, if you'd like to work together, to arrange a discovery call and plan our work. I don't sell your details or use them for anything unrelated.</p>
+      <h3>Who handles it</h3>
+      <p>The form is processed by Formspree, a third-party service that passes your message to me by email. This site also loads its fonts from Google Fonts, so your browser contacts Google when the page loads. I don't use analytics or advertising cookies on this site.</p>
+      <h3>How long I keep it</h3>
+      <p>For as long as I need it to reply to you and, if you become a client, to work with you.</p>
+      <h3>Your choices</h3>
+      <p>You can ask to see, correct or delete the details I hold about you at any time. Message me through the contact form or on Instagram (@thealignedsocials).</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- Needs logo-landscape.png in the same folder as this file. -->
+<div class="logo-band">
+  <img src="logo-landscape.png" alt="The Aligned Socials logo: TAS monogram" onerror="this.parentNode.style.display='none'">
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="year">2026</span> The Aligned Socials</span>
+    <span class="foot-right"><a href="#privacy">Privacy note</a><span>Based in the UK</span></span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var board = document.getElementById('board');
+    var year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
+
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { board.classList.add('aligned'); return; }
+
+    function align() { board.classList.add('aligned'); }
+    // One orchestrated moment on load: the tiles start scattered, then snap into line.
+    setTimeout(align, 500);
+  })();
+</script>
+<script>
+  // FAQ: only one answer open at a time; opening a question closes the previous one.
+  (function () {
+    var items = document.querySelectorAll('.faq details');
+    items.forEach(function (item) {
+      item.addEventListener('toggle', function () {
+        if (!item.open) return;
+        items.forEach(function (other) { if (other !== item) other.open = false; });
+      });
+    });
+  })();
+</script>
+<script>
+  // Contact form: sends to Formspree without leaving the page and shows a clear result.
+  (function () {
+    var form = document.getElementById('contact-form');
+    if (!form) return;
+    var status = document.getElementById('form-status');
+    var btn = document.getElementById('f-submit');
+
+    // Clicking "Enquire now" on a package pre-selects it in the form dropdown.
+    var select = document.getElementById('f-enquiry');
+    document.querySelectorAll('.pkg').forEach(function (card) {
+      var name = card.querySelector('h3').textContent.trim();
+      var link = card.querySelector('.btn');
+      if (link && select) link.addEventListener('click', function () { select.value = name; });
+    });
+
+    // The "free discovery call" buttons pre-select that option too.
+    document.querySelectorAll('.hero .actions .btn:not(.ghost), .free-check .btn').forEach(function (link) {
+      if (select) link.addEventListener('click', function () { select.value = 'A free discovery call'; });
+    });
+
+    function say(msg, cls) { status.textContent = msg; status.className = 'form-status ' + (cls || ''); }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (form.action.indexOf('YOUR_FORM_ID') !== -1) {
+        say('This form is not connected yet. Please use Instagram or email for now.', 'err');
+        return;
+      }
+      btn.disabled = true;
+      say('Sending…');
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+        .then(function (r) {
+          if (r.ok) { form.reset(); say('Thank you! Your message has been sent and I will reply soon.', 'ok'); }
+          else { say('Sorry, something went wrong sending that. Please try again or message me on Instagram.', 'err'); }
+        })
+        .catch(function () { say('Sorry, something went wrong sending that. Please check your connection and try again.', 'err'); })
+        .then(function () { btn.disabled = false; });
+    });
+  })();
+</script>
+</body>
+</html>
